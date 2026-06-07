@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+*.db
+.env
+*.log
+data/*.db
+ngrok-stable-linux-amd64.zip
+cloudflared-linux-amd64

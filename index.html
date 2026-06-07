@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+        <!-- PWA Support -->
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Professional CRM">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Professional — профессиональная CRM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+            --gradient-client: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            --gradient-master: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            --radius-xl: 32px;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 50%, #f0f9ff 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .start-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .start-container {
+            max-width: 1200px;
+            width: 100%;
+            animation: fadeInUp 0.6s;
+        }
+
+        .hero { text-align: center; margin-bottom: 64px; }
+        .logo-wrapper { display: inline-flex; align-items: center; justify-content: center; margin-bottom: 32px; }
+        .logo-container { display: inline-flex; align-items: center; gap: 16px; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); padding: 12px 32px 12px 20px; border-radius: 100px; box-shadow: var(--shadow-xl); }
+        .logo-icon { width: 52px; height: 52px; background: var(--gradient-primary); border-radius: 28px; display: flex; align-items: center; justify-content: center; font-size: 26px; color: white; }
+        .logo-text { font-size: 24px; font-weight: 800; background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .logo-badge { font-size: 10px; font-weight: 600; color: var(--gray); background: var(--light); padding: 2px 8px; border-radius: 30px; display: inline-block; margin-top: 4px; }
+        .hero h1 { font-size: 56px; font-weight: 800; background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 50%, var(--secondary) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 16px; }
+        .hero p { font-size: 18px; color: var(--gray); }
+
+        .roles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; max-width: 900px; margin: 0 auto; }
+        .role-card { background: var(--white); border-radius: var(--radius-xl); padding: 40px 32px; cursor: pointer; transition: all 0.4s; box-shadow: var(--shadow-xl); }
+        .role-card:hover { transform: translateY(-8px); }
+        .role-icon { width: 80px; height: 80px; border-radius: 24px; display: flex; align-items: center; justify-content: center; font-size: 36px; margin-bottom: 28px; }
+        .role-card.client .role-icon { background: linear-gradient(135deg, rgba(6,182,212,0.15), rgba(59,130,246,0.15)); color: #06b6d4; }
+        .role-card.master .role-icon { background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(236,72,153,0.15)); color: #8b5cf6; }
+        .role-title { font-size: 28px; font-weight: 800; margin-bottom: 12px; }
+        .role-card.client .role-title { background: var(--gradient-client); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .role-card.master .role-title { background: var(--gradient-master); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .role-desc { font-size: 15px; color: var(--gray); margin-bottom: 24px; }
+        .role-features { list-style: none; margin-bottom: 28px; }
+        .role-features li { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 14px; }
+        .role-btn { width: 100%; padding: 14px; border: none; border-radius: 60px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; color: white; }
+        .role-card.client .role-btn { background: var(--gradient-client); }
+        .role-card.master .role-btn { background: var(--gradient-master); }
+        .role-btn:hover { transform: scale(1.02); }
+        .footer { text-align: center; margin-top: 64px; color: var(--gray); font-size: 13px; }
+
+        .app-container { max-width: 600px; margin: 0 auto; padding: 24px; display: none; animation: fadeInScale 0.3s; }
+        .app-container.active { display: block; }
+        .app-header { background: var(--white); border-radius: var(--radius-lg); padding: 16px 20px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow-xl); }
+        .app-logo-small { display: flex; align-items: center; gap: 8px; }
+        .logo-icon-small { width: 36px; height: 36px; background: var(--gradient-primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; }
+        .back-btn { background: var(--light); border: none; width: 44px; height: 44px; border-radius: 50%; font-size: 20px; cursor: pointer; color: var(--gray); }
+        .back-btn:hover { background: var(--gradient-primary); color: white; }
+        .role-badge { padding: 8px 20px; border-radius: 40px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .role-badge.client { background: linear-gradient(135deg, rgba(6,182,212,0.15), rgba(59,130,246,0.15)); color: #06b6d4; }
+        .role-badge.master { background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(236,72,153,0.15)); color: #8b5cf6; }
+
+        .calendar-section { background: var(--white); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-xl); margin-bottom: 24px; }
+        .calendar-header { background: linear-gradient(135deg, var(--gradient-client)); padding: 20px 24px; color: white; }
+        .calendar-nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: var(--light); border-bottom: 1px solid var(--light); }
+        .calendar-nav button { background: none; border: none; font-size: 18px; cursor: pointer; color: var(--primary); padding: 8px; border-radius: 50%; }
+        .current-month { font-weight: 700; font-size: 16px; }
+        .calendar-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; padding: 12px 8px; font-size: 12px; font-weight: 600; color: var(--gray); border-bottom: 1px solid var(--light); }
+        .calendar-dates { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding: 16px; }
+        .calendar-date { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s; font-size: 14px; font-weight: 500; position: relative; }
+        .calendar-date:hover { background: rgba(99,102,241,0.1); transform: scale(1.02); }
+        .calendar-date.selected { background: var(--gradient-client); color: white; }
+        .calendar-date.has-slots { background: #d1fae5; color: #059669; }
+        .calendar-date.disabled { opacity: 0.3; cursor: not-allowed; }
+        .slot-indicator { position: absolute; bottom: 4px; width: 4px; height: 4px; background: var(--success); border-radius: 50%; }
+
+        .booking-card { background: var(--white); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-xl); }
+        .booking-header { background: linear-gradient(135deg, var(--gradient-client)); padding: 20px 24px; }
+        .booking-form { padding: 24px; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--dark); }
+        .form-label i { margin-right: 6px; color: var(--primary); }
+        .form-control { width: 100%; padding: 14px 18px; border: 2px solid var(--light); border-radius: var(--radius-md); font-size: 15px; transition: all 0.3s; }
+        .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(99,102,241,0.1); }
+        select.form-control { cursor: pointer; appearance: none; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%236366f1" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>'); background-repeat: no-repeat; background-position: right 18px center; }
+        .time-slots { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .time-slot { padding: 12px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 60px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s; color: white; }
+        .time-slot:hover { transform: translateY(-2px); }
+        .time-slot.selected { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .time-slot.booked { background: var(--light); color: var(--gray); cursor: not-allowed; opacity: 0.6; }
+        .submit-btn { width: 100%; padding: 16px; background: var(--gradient-client); border: none; border-radius: 60px; font-size: 16px; font-weight: 700; color: white; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 24px; }
+        .submit-btn:hover { transform: translateY(-2px); }
+
+        .card { background: var(--white); border-radius: var(--radius-lg); margin-bottom: 20px; overflow: hidden; box-shadow: var(--shadow-xl); }
+        .card-header { padding: 20px 24px; border-bottom: 1px solid var(--light); background: linear-gradient(135deg, rgba(99,102,241,0.03), rgba(236,72,153,0.03)); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .card-header h3 { font-size: 18px; font-weight: 700; }
+        .card-body { padding: 24px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+        .stat-card { background: var(--light); border-radius: var(--radius-sm); padding: 16px; text-align: center; }
+        .stat-value { font-size: 28px; font-weight: 800; }
+        .booking-list { display: flex; flex-direction: column; gap: 12px; }
+        .booking-item { display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--light); border-radius: var(--radius-sm); flex-wrap: wrap; gap: 10px; }
+        .status { display: inline-block; padding: 4px 12px; border-radius: 30px; font-size: 11px; font-weight: 600; }
+        .status-pending { background: #fef3c7; color: #d97706; }
+        .status-confirmed { background: #dbeafe; color: #2563eb; }
+        .status-completed { background: #d1fae5; color: #059669; }
+        .nav-menu { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+        .nav-item { flex: 1; padding: 12px; text-align: center; background: var(--white); border-radius: var(--radius-sm); cursor: pointer; font-size: 13px; font-weight: 600; color: var(--gray); border: 1px solid var(--light); }
+        .nav-item.active { background: var(--gradient-primary); color: white; border: none; }
+
+        .hours-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .hour-slot { padding: 6px 12px; background: var(--light); border: 2px solid transparent; border-radius: 30px; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+        .hour-slot.selected { background: var(--success); color: white; }
+        .day-schedule { padding: 16px; border-bottom: 1px solid var(--light); }
+        .day-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+        .day-name { font-weight: 700; font-size: 16px; }
+        .work-toggle { padding: 6px 16px; border-radius: 30px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; }
+        .work-toggle.working { background: #d1fae5; color: #059669; }
+        .work-toggle.dayoff { background: #fee2e2; color: #dc2626; }
+        .select-all-btn { background: none; border: none; color: var(--primary); font-size: 11px; cursor: pointer; padding: 4px 8px; margin-top: 8px; }
+
+        .services-list { display: flex; flex-direction: column; gap: 12px; max-height: 500px; overflow-y: auto; }
+        .service-card { background: var(--light); border-radius: var(--radius-sm); padding: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; transition: all 0.2s; }
+        .service-card:hover { transform: translateX(4px); background: #f1f5f9; }
+        .service-info h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+        .service-info p { font-size: 13px; color: var(--gray); }
+        .service-actions { display: flex; gap: 8px; }
+        .edit-btn, .delete-btn { background: none; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; transition: all 0.2s; font-size: 14px; }
+        .edit-btn { background: rgba(99,102,241,0.1); color: var(--primary); }
+        .edit-btn:hover { background: var(--primary); color: white; }
+        .delete-btn { background: rgba(239,68,68,0.1); color: var(--danger); }
+        .delete-btn:hover { background: var(--danger); color: white; }
+        .add-service-btn { background: var(--success); color: white; border: none; padding: 10px 20px; border-radius: 40px; cursor: pointer; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .add-service-btn:hover { transform: scale(1.02); }
+
+        .toggle-link { text-align: center; margin-top: 16px; font-size: 13px; }
+        .toggle-link span { color: var(--primary); cursor: pointer; font-weight: 600; }
+        .toggle-link span:hover { text-decoration: underline; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--white); border-radius: var(--radius-lg); max-width: 450px; width: 90%; padding: 24px; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-header h3 { font-size: 20px; font-weight: 700; }
+        .modal-close { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--gray); }
+        .modal-buttons { display: flex; gap: 12px; margin-top: 24px; }
+        .modal-buttons button { flex: 1; }
+
+        .btn { padding: 12px 20px; border-radius: 40px; font-size: 14px; font-weight: 600; border: none; cursor: pointer; transition: all 0.2s; }
+        .btn-primary { background: var(--gradient-primary); color: white; }
+        .btn-secondary { background: var(--light); color: var(--dark); }
+        .btn-danger { background: var(--danger); color: white; }
+
+        .toast { position: fixed; bottom: 30px; left: 20px; right: 20px; max-width: 460px; margin: 0 auto; background: var(--dark); color: white; padding: 14px 24px; border-radius: 60px; text-align: center; z-index: 1000; transform: translateY(100px); transition: all 0.3s; }
+        .toast.show { transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .roles-grid { grid-template-columns: 1fr; gap: 20px; }
+            .hero h1 { font-size: 36px; }
+            .app-container { padding: 16px; }
+            .calendar-dates { gap: 4px; padding: 12px; }
+            .nav-menu { flex-direction: column; }
+        }
+                /* Мобильная адаптация */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+                z-index: 100;
+                transition: transform 0.2s;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main {
+                margin-left: 0;
+                padding: 16px;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .menu-toggle {
+                display: block;
+                position: fixed;
+                bottom: 20px;
+                left: 20px;
+                background: var(--gradient-primary);
+                color: white;
+                border: none;
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                font-size: 20px;
+                cursor: pointer;
+                z-index: 101;
+                box-shadow: var(--shadow-xl);
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+        <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+    </script>
+    <div class="start-screen" id="startScreen">
+        <div class="start-container">
+            <div class="hero">
+                <div class="logo-wrapper"><div class="logo-container"><div class="logo-icon"><i class="fas fa-crown"></i></div><div><div class="logo-text">Professional</div><div class="logo-badge">PROFESSIONAL CRM</div></div></div></div>
+                <h1>Управляйте своим бизнесом</h1>
+                <p>Современная CRM для салонов красоты и мастеров</p>
+            </div>
+            <div class="roles-grid">
+                <div class="role-card client" onclick="selectRole('client')">
+                    <div class="role-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h2 class="role-title">Приложение для клиента</h2>
+                    <p class="role-desc">Быстрая и удобная запись к мастерам</p>
+                    <ul class="role-features">
+                        <li><i class="fas fa-check-circle"></i> Календарь свободных дат</li>
+                        <li><i class="fas fa-check-circle"></i> Выбор удобного времени</li>
+                        <li><i class="fas fa-check-circle"></i> Мгновенное подтверждение</li>
+                    </ul>
+                    <button class="role-btn">Записаться →</button>
+                </div>
+                <div class="role-card master" onclick="selectRole('master')">
+                    <div class="role-icon"><i class="fas fa-chart-line"></i></div>
+                    <h2 class="role-title">Приложение для мастера</h2>
+                    <p class="role-desc">Полный контроль над бизнесом</p>
+                    <ul class="role-features">
+                        <li><i class="fas fa-check-circle"></i> Управление записями</li>
+                        <li><i class="fas fa-check-circle"></i> Аналитика и доходы</li>
+                        <li><i class="fas fa-check-circle"></i> Свои услуги и расписание</li>
+                    </ul>
+                    <button class="role-btn">Войти →</button>
+                </div>
+            </div>
+            <div class="footer"><p>© 2025 Professional — Профессиональная CRM</p></div>
+        </div>
+    </div>
+
+    <!-- Клиентская часть -->
+    <div class="app-container" id="clientApp">
+        <div class="app-header"><button class="back-btn" onclick="backToStart()"><i class="fas fa-arrow-left"></i></button><div class="app-logo-small"><div class="logo-icon-small"><i class="fas fa-crown"></i></div><div class="logo-text-small">Professional</div></div><span class="role-badge client"><i class="fas fa-user"></i> Клиент</span></div>
+        <div class="calendar-section"><div class="calendar-header"><h3>📅 Календарь свободных дат</h3><p>Выберите мастера и свободную дату</p></div><div class="form-group" style="padding: 16px 16px 0 16px;"><label class="form-label"><i class="fas fa-user"></i> Мастер</label><select id="masterSelectCalendar" class="form-control" onchange="onMasterChange()"></select></div>
+            <div class="calendar-nav"><button onclick="prevMonth()"><i class="fas fa-chevron-left"></i></button><span class="current-month" id="currentMonth"></span><button onclick="nextMonth()"><i class="fas fa-chevron-right"></i></button></div>
+            <div class="calendar-weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+            <div class="calendar-dates" id="calendarDates"></div>
+        </div>
+        <div class="booking-card"><div class="booking-header"><h3>✨ Детали записи</h3><p>Заполните форму</p></div>
+            <div class="booking-form">
+                <div class="form-group"><label class="form-label"><i class="fas fa-spa"></i> Услуга</label><select id="serviceSelect" class="form-control"></select></div>
+                <div class="form-group"><label class="form-label"><i class="fas fa-clock"></i> Время</label><div id="timeSlots" class="time-slots"></div></div>
+                <div class="form-group"><label class="form-label"><i class="fas fa-user-circle"></i> Имя</label><input type="text" id="clientName" class="form-control" placeholder="Анна Иванова"></div>
+                <div class="form-group"><label class="form-label"><i class="fas fa-phone-alt"></i> Телефон</label><input type="tel" id="clientPhone" class="form-control" placeholder="+7 900 123-45-67"></div>
+                <div class="form-group"><label class="form-label"><i class="fas fa-comment"></i> Комментарий</label><textarea id="clientComment" class="form-control" rows="2"></textarea></div>
+                <button class="submit-btn" onclick="submitBooking()"><i class="fas fa-check-circle"></i> Записаться</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Мастерская часть - регистрация/вход -->
+    <div class="app-container" id="masterAuthApp">
+        <div class="app-header"><button class="back-btn" onclick="backToStart()"><i class="fas fa-arrow-left"></i></button><div class="app-logo-small"><div class="logo-icon-small"><i class="fas fa-crown"></i></div><div class="logo-text-small">Professional</div></div><span class="role-badge master"><i class="fas fa-user-shield"></i> Мастер</span></div>
+        
+        <!-- Вкладки переключения между входом и регистрацией -->
+        <div class="nav-menu" style="margin-bottom: 20px;">
+            <div class="nav-item active" id="loginTabBtn" onclick="showMasterLogin()">🔐 Вход</div>
+            <div class="nav-item" id="registerTabBtn" onclick="showMasterRegister()">📝 Регистрация</div>
+        </div>
+
+        <!-- Форма входа -->
+        <div id="masterLoginForm" class="card">
+            <div class="card-header"><h3>🔐 Вход в аккаунт</h3></div>
+            <div class="card-body">
+                <div class="form-group"><label class="form-label">📞 Телефон</label><input type="tel" id="masterPhoneLogin" class="form-control" placeholder="+7 900 123-45-67"></div>
+                <div class="form-group"><label class="form-label">🔐 Пароль</label><input type="password" id="masterPasswordLogin" class="form-control" placeholder="Ваш пароль"></div>
+                <button class="btn btn-primary" onclick="masterLogin()" style="width:100%;">Войти</button>
+            </div>
+        </div>
+
+        <!-- Форма регистрации -->
+        <div id="masterRegisterForm" class="card" style="display: none;">
+            <div class="card-header"><h3>📝 Регистрация мастера</h3></div>
+            <div class="card-body">
+                <div class="form-group"><label class="form-label"><i class="fas fa-user"></i> Имя и фамилия</label><input type="text" id="masterFullName" class="form-control" placeholder="Анна Смирнова"></div>
+                <div class="form-group"><label class="form-label"><i class="fas fa-phone-alt"></i> Телефон</label><input type="tel" id="masterPhoneReg" class="form-control" placeholder="+7 900 123-45-67"></div>
+                <div class="form-group"><label class="form-label"><i class="fas fa-envelope"></i> Email</label><input type="email" id="masterEmail" class="form-control" placeholder="anna@example.com"></div>
+                <div class="form-group"><label class="form-label"><i class="fas fa-lock"></i> Пароль</label><input type="password" id="masterPasswordReg" class="form-control" placeholder="Придумайте пароль"></div>
+                <div class="form-group"><label class="form-label"><i class="fas fa-lock"></i> Подтвердите пароль</label><input type="password" id="masterPasswordConfirm" class="form-control" placeholder="Повторите пароль"></div>
+                <button class="btn btn-primary" onclick="masterRegister()" style="width:100%;">Зарегистрироваться</button>
+                <p class="toggle-link" style="margin-top:16px;">Уже есть аккаунт? <span onclick="showMasterLogin()">Войти</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Панель мастера после входа -->
+    <div class="app-container" id="masterDashboardApp">
+        <div class="app-header"><button class="back-btn" onclick="logoutMaster()"><i class="fas fa-sign-out-alt"></i></button><div class="app-logo-small"><div class="logo-icon-small"><i class="fas fa-crown"></i></div><div class="logo-text-small">Professional</div></div><span class="role-badge master"><i class="fas fa-user-shield"></i> <span id="masterName"></span></span></div>
+        <div class="nav-menu"><div class="nav-item active" data-tab="stats">📊 Статистика</div><div class="nav-item" data-tab="bookings">📋 Записи</div><div class="nav-item" data-tab="services">💅 Услуги</div><div class="nav-item" data-tab="schedule">📅 Расписание</div></div>
+        <div id="tabStats"><div class="stats-grid" id="statsGrid"></div><div class="card"><div class="card-header"><h3>Ближайшие записи</h3></div><div class="card-body"><div id="upcomingList" class="booking-list"></div></div></div></div>
+        <div id="tabBookings" style="display:none;"><div class="card"><div class="card-header"><h3>Все записи</h3></div><div class="card-body"><div id="masterBookingsList" class="booking-list"></div></div></div></div>
+        <div id="tabServices" style="display:none;"><div class="card"><div class="card-header"><h3>💅 Мои услуги</h3><button class="add-service-btn" onclick="showAddServiceModal()"><i class="fas fa-plus"></i> Добавить услугу</button></div><div class="card-body"><div id="servicesList" class="services-list">Загрузка...</div></div></div></div>
+        <div id="tabSchedule" style="display:none;"><div class="card"><div class="card-header"><h3>Гибкое расписание</h3></div><div class="card-body"><div id="workingHoursEditor"></div><button class="btn btn-primary" onclick="saveWorkingHours()" style="margin-top:20px;">💾 Сохранить расписание</button></div></div></div>
+                <!-- Кнопка установки приложения -->
+        <div id="installContainer" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;"></div>
+    </div>
+
+    <div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+    <script>
+        const API = 'http://localhost:8000';
+        let currentMaster = null;
+        let selectedSlot = null;
+        let selectedDate = null;
+        let currentDate = new Date();
+        let availableSlotsCache = {};
+        let allServices = [];
+        let editingServiceId = null;
+
+        const allHours = [];
+        for (let h = 9; h <= 21; h++) {
+            allHours.push(`${h.toString().padStart(2, '0')}:00`);
+            allHours.push(`${h.toString().padStart(2, '0')}:30`);
+        }
+
+        function selectRole(role) {
+            document.getElementById('startScreen').style.display = 'none';
+            if (role === 'client') {
+                document.getElementById('clientApp').classList.add('active');
+                loadMastersForCalendar();
+                loadServicesForClient();
+                loadCalendar();
+            } else {
+                document.getElementById('masterAuthApp').classList.add('active');
+            }
+        }
+
+        function backToStart() {
+            document.getElementById('startScreen').style.display = 'flex';
+            document.querySelectorAll('.app-container').forEach(el => el.classList.remove('active'));
+            currentMaster = null;
+        }
+
+        function logoutMaster() {
+            currentMaster = null;
+            backToStart();
+            toast('Вы вышли из панели мастера');
+        }
+
+        function toast(msg, isError = false) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            t.style.background = isError ? '#ef4444' : '#10b981';
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        function showMasterLogin() {
+            document.getElementById('masterLoginForm').style.display = 'block';
+            document.getElementById('masterRegisterForm').style.display = 'none';
+            document.getElementById('loginTabBtn').classList.add('active');
+            document.getElementById('registerTabBtn').classList.remove('active');
+        }
+
+        function showMasterRegister() {
+            document.getElementById('masterLoginForm').style.display = 'none';
+            document.getElementById('masterRegisterForm').style.display = 'block';
+            document.getElementById('registerTabBtn').classList.add('active');
+            document.getElementById('loginTabBtn').classList.remove('active');
+        }
+
+        document.querySelectorAll('#masterDashboardApp .nav-item').forEach(el => {
+            el.addEventListener('click', () => {
+                const tab = el.dataset.tab;
+                document.querySelectorAll('#masterDashboardApp .nav-item').forEach(n => n.classList.remove('active'));
+                el.classList.add('active');
+                document.querySelectorAll('#masterDashboardApp > div:not(.nav-menu)').forEach(t => t.style.display = 'none');
+                document.getElementById(`tab${tab.charAt(0).toUpperCase() + tab.slice(1)}`).style.display = 'block';
+                if (tab === 'services') loadMasterServices();
+                if (tab === 'schedule') loadWorkingHours();
+            });
+        });
+
+        // Клиентские функции
+        async function loadServicesForClient() {
+            const res = await fetch(`${API}/services`);
+            allServices = await res.json();
+        }
+
+        async function updateClientServices() {
+            const masterId = document.getElementById('masterSelectCalendar').value;
+            if (!masterId) return;
+            const res = await fetch(`${API}/master-services/${masterId}`);
+            const masterServiceIds = await res.json();
+            const sel = document.getElementById('serviceSelect');
+            sel.innerHTML = '<option value="">-- Выберите услугу --</option>';
+            allServices.forEach(s => {
+                if (masterServiceIds.includes(s.id)) {
+                    sel.innerHTML += `<option value="${s.id}">${s.name} — ${s.price}₽ (${s.duration_minutes}мин)</option>`;
+                }
+            });
+        }
+
+        async function loadMastersForCalendar() {
+            const res = await fetch(`${API}/masters`);
+            const data = await res.json();
+            const sel = document.getElementById('masterSelectCalendar');
+            sel.innerHTML = '<option value="">-- Выберите мастера --</option>';
+            data.forEach(m => sel.innerHTML += `<option value="${m.id}">${m.name}</option>`);
+        }
+
+        async function loadCalendar() {
+            const masterId = document.getElementById('masterSelectCalendar').value;
+            if (!masterId) {
+                document.getElementById('calendarDates').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;">Выберите мастера</div>';
+                return;
+            }
+            await updateClientServices();
+            await checkAvailableDates(masterId);
+            renderCalendar();
+        }
+
+        async function onMasterChange() {
+            const masterId = document.getElementById('masterSelectCalendar').value;
+            if (masterId) {
+                await updateClientServices();
+                await checkAvailableDates(masterId);
+                renderCalendar();
+            }
+        }
+
+        async function checkAvailableDates(masterId) {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                try {
+                    const res = await fetch(`${API}/masters/${masterId}/schedule?date=${dateStr}`);
+                    const data = await res.json();
+                    availableSlotsCache[dateStr] = data;
+                } catch(e) { availableSlotsCache[dateStr] = null; }
+            }
+        }
+
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            const firstDay = new Date(year, month, 1);
+            const startDayOfWeek = firstDay.getDay() || 7;
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const monthNames = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+            document.getElementById('currentMonth').innerText = `${monthNames[month]} ${year}`;
+            let html = '';
+            for (let i = 1; i < startDayOfWeek; i++) html += '<div class="calendar-date disabled"></div>';
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const slotsData = availableSlotsCache[dateStr];
+                const hasFreeSlots = slotsData && !slotsData.is_day_off && slotsData.slots && slotsData.slots.some(s => s.available);
+                const isSelected = selectedDate === dateStr;
+                html += `<div class="calendar-date ${isSelected ? 'selected' : ''} ${hasFreeSlots ? 'has-slots' : ''}" onclick="selectDate('${dateStr}')">${day}${hasFreeSlots ? '<span class="slot-indicator"></span>' : ''}</div>`;
+            }
+            document.getElementById('calendarDates').innerHTML = html;
+        }
+
+        window.selectDate = async function(dateStr) {
+            selectedDate = dateStr;
+            renderCalendar();
+            await loadTimeSlotsForDate(dateStr);
+        };
+
+        window.prevMonth = function() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            const masterId = document.getElementById('masterSelectCalendar').value;
+            if (masterId) checkAvailableDates(masterId);
+            renderCalendar();
+        };
+
+        window.nextMonth = function() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            const masterId = document.getElementById('masterSelectCalendar').value;
+            if (masterId) checkAvailableDates(masterId);
+            renderCalendar();
+        };
+
+        async function loadTimeSlotsForDate(date) {
+            const masterId = document.getElementById('masterSelectCalendar').value;
+            if (!masterId || !date) return;
+            const res = await fetch(`${API}/masters/${masterId}/schedule?date=${date}`);
+            const data = await res.json();
+            const container = document.getElementById('timeSlots');
+            container.innerHTML = '';
+            selectedSlot = null;
+            if (data.is_day_off) {
+                container.innerHTML = '<p style="color:#ef4444;text-align:center;padding:20px;">❌ В этот день мастер не работает</p>';
+                return;
+            }
+            data.slots.forEach(s => {
+                const btn = document.createElement('button');
+                btn.className = 'time-slot' + (s.available ? '' : ' booked');
+                btn.textContent = s.time;
+                if (s.available) {
+                    btn.onclick = () => {
+                        document.querySelectorAll('.time-slot').forEach(b => b.classList.remove('selected'));
+                        btn.classList.add('selected');
+                        selectedSlot = s.time;
+                    };
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        async function submitBooking() {
+            const masterId = document.getElementById('masterSelectCalendar').value;
+            const serviceId = document.getElementById('serviceSelect').value;
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            const comment = document.getElementById('clientComment').value;
+            if (!masterId || !serviceId || !selectedDate || !selectedSlot || !name || !phone) {
+                toast('Заполните все поля!', true);
+                return;
+            }
+            const res = await fetch(`${API}/bookings`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ master_id: masterId, service_id: serviceId, client_name: name, client_phone: phone, datetime_start: `${selectedDate}T${selectedSlot}:00`, comment })
+            });
+            if (res.ok) {
+                toast('✨ Запись создана!');
+                document.getElementById('clientName').value = '';
+                document.getElementById('clientPhone').value = '';
+                selectedSlot = null;
+                selectedDate = null;
+                const masterIdVal = document.getElementById('masterSelectCalendar').value;
+                if (masterIdVal) await checkAvailableDates(masterIdVal);
+                renderCalendar();
+                document.getElementById('timeSlots').innerHTML = '';
+            } else {
+                toast('Ошибка при записи', true);
+            }
+        }
+
+        // Регистрация мастера
+        async function masterRegister() {
+            const name = document.getElementById('masterFullName').value.trim();
+            const phone = document.getElementById('masterPhoneReg').value.trim();
+            const email = document.getElementById('masterEmail').value.trim();
+            const password = document.getElementById('masterPasswordReg').value;
+            const confirm = document.getElementById('masterPasswordConfirm').value;
+
+            if (!name || !phone || !email || !password) {
+                toast('Заполните все поля', true);
+                return;
+            }
+            if (password !== confirm) {
+                toast('Пароли не совпадают', true);
+                return;
+            }
+            if (password.length < 3) {
+                toast('Пароль должен быть не менее 3 символов', true);
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API}/master-register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, phone, email, password })
+                });
+                
+                if (res.ok) {
+                    toast('✅ Регистрация успешна! Теперь войдите');
+                    showMasterLogin();
+                    document.getElementById('masterFullName').value = '';
+                    document.getElementById('masterPhoneReg').value = '';
+                    document.getElementById('masterEmail').value = '';
+                    document.getElementById('masterPasswordReg').value = '';
+                    document.getElementById('masterPasswordConfirm').value = '';
+                } else {
+                    const err = await res.json();
+                    toast(err.detail || 'Ошибка регистрации', true);
+                }
+            } catch(e) {
+                toast('Ошибка соединения', true);
+            }
+        }
+
+        // Вход мастера
+        async function masterLogin() {
+            const phone = document.getElementById('masterPhoneLogin').value;
+            const password = document.getElementById('masterPasswordLogin').value;
+
+            if (!phone || !password) {
+                toast('Введите телефон и пароль', true);
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Basic ' + btoa(`${phone}:${password}`) }
+                });
+                
+                if (res.ok) {
+                    const data = await res.json();
+                    currentMaster = data.master;
+                    document.getElementById('masterName').innerText = currentMaster.name;
+                    document.getElementById('masterAuthApp').classList.remove('active');
+                    document.getElementById('masterDashboardApp').classList.add('active');
+                    toast(`Добро пожаловать, ${currentMaster.name}`);
+                    loadMasterStats();
+                    loadMasterBookings();
+                } else {
+                    toast('Неверный телефон или пароль', true);
+                }
+            } catch(e) {
+                toast('Ошибка соединения', true);
+            }
+        }
+
+        async function loadMasterStats() {
+            if (!currentMaster) return;
+            const res = await fetch(`${API}/master-bookings/${currentMaster.id}`);
+            const bookings = await res.json();
+            const today = new Date().toISOString().split('T')[0];
+            const todayCount = bookings.filter(b => b.datetime_start.startsWith(today)).length;
+            const totalRevenue = bookings.filter(b => b.status === 'completed').reduce((s, b) => s + b.price, 0);
+            const clientsCount = [...new Set(bookings.map(b => b.client_phone))].length;
+            document.getElementById('statsGrid').innerHTML = `
+                <div class="stat-card"><div class="stat-value">${totalRevenue}₽</div><div class="stat-label">Доход</div></div>
+                <div class="stat-card"><div class="stat-value">${todayCount}</div><div class="stat-label">Сегодня</div></div>
+                <div class="stat-card"><div class="stat-value">${clientsCount}</div><div class="stat-label">Клиенты</div></div>
+                <div class="stat-card"><div class="stat-value">${bookings.length}</div><div class="stat-label">Записей</div></div>
+            `;
+            const upcoming = bookings.filter(b => b.status === 'pending' || b.status === 'confirmed').slice(0, 5);
+            document.getElementById('upcomingList').innerHTML = upcoming.map(b => `
+                <div class="booking-item"><div><h4>${b.client_name}</h4><p>${b.service_name} • ${new Date(b.datetime_start).toLocaleString()}</p></div><span class="status status-${b.status}">${b.status === 'pending' ? 'Ожидает' : 'Подтверждено'}</span></div>
+            `).join('') || '<div style="text-align:center;padding:20px;">Нет записей</div>';
+        }
+
+        async function loadMasterBookings() {
+            if (!currentMaster) return;
+            const res = await fetch(`${API}/master-bookings/${currentMaster.id}`);
+            const bookings = await res.json();
+            document.getElementById('masterBookingsList').innerHTML = bookings.map(b => `
+                <div class="booking-item"><div><h4>${b.client_name}</h4><p>${b.service_name} • ${new Date(b.datetime_start).toLocaleString()}<br>📞 ${b.client_phone}</p></div><div><span class="status status-${b.status}">${b.status}</span><div style="margin-top:8px;">${b.status === 'pending' ? `<button onclick="updateStatus('${b.id}','confirmed')" style="padding:4px 12px;background:#6366f1;color:white;border:none;border-radius:20px;cursor:pointer;">✓ Подтвердить</button>` : ''}${b.status === 'confirmed' ? `<button onclick="updateStatus('${b.id}','completed')" style="padding:4px 12px;background:#10b981;color:white;border:none;border-radius:20px;cursor:pointer;">✔ Завершить</button>` : ''}</div></div></div>
+            `).join('') || '<div style="text-align:center;padding:20px;">Нет записей</div>';
+        }
+
+        async function updateStatus(id, status) {
+            await fetch(`${API}/update-booking-status`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ booking_id: id, status: status })
+            });
+            toast('Статус обновлён');
+            loadMasterStats();
+            loadMasterBookings();
+        }
+
+        async function loadMasterServices() {
+            if (!currentMaster) return;
+            try {
+                const res = await fetch(`${API}/master-full-services/${currentMaster.id}`);
+                const services = await res.json();
+                const container = document.getElementById('servicesList');
+                if (!services || services.length === 0) {
+                    container.innerHTML = '<div style="text-align:center;padding:40px;">У вас пока нет услуг. Нажмите "Добавить услугу"</div>';
+                    return;
+                }
+                container.innerHTML = services.map(s => `
+                    <div class="service-card">
+                        <div class="service-info">
+                            <h4>${s.name}</h4>
+                            <p>${s.duration_minutes} мин • ${s.price}₽ • ${s.category || 'Основные'}</p>
+                            <p style="font-size:11px;">${s.description || ''}</p>
+                        </div>
+                        <div class="service-actions">
+                            <button class="edit-btn" onclick="editService('${s.id}', '${s.name}', ${s.duration_minutes}, ${s.price}, '${s.category || ''}', '${s.description || ''}')"><i class="fas fa-edit"></i></button>
+                            <button class="delete-btn" onclick="deleteService('${s.id}')"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch(e) {
+                console.error('Ошибка загрузки услуг:', e);
+                document.getElementById('servicesList').innerHTML = '<div style="text-align:center;padding:40px;color:red;">Ошибка загрузки услуг</div>';
+            }
+        }
+
+        function showAddServiceModal() {
+            editingServiceId = null;
+            document.getElementById('modalTitle').innerText = 'Добавить услугу';
+            document.getElementById('serviceName').value = '';
+            document.getElementById('serviceDuration').value = '';
+            document.getElementById('servicePrice').value = '';
+            document.getElementById('serviceCategory').value = '';
+            document.getElementById('serviceDescription').value = '';
+            document.getElementById('serviceModal').classList.add('active');
+        }
+
+        function editService(id, name, duration, price, category, description) {
+            editingServiceId = id;
+            document.getElementById('modalTitle').innerText = 'Редактировать услугу';
+            document.getElementById('serviceName').value = name;
+            document.getElementById('serviceDuration').value = duration;
+            document.getElementById('servicePrice').value = price;
+            document.getElementById('serviceCategory').value = category;
+            document.getElementById('serviceDescription').value = description;
+            document.getElementById('serviceModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('serviceModal').classList.remove('active');
+        }
+
+        async function saveService() {
+            const name = document.getElementById('serviceName').value;
+            const duration = parseInt(document.getElementById('serviceDuration').value);
+            const price = parseInt(document.getElementById('servicePrice').value);
+            const category = document.getElementById('serviceCategory').value;
+            const description = document.getElementById('serviceDescription').value;
+            
+            if (!name || !duration || !price) {
+                toast('Заполните название, длительность и цену', true);
+                return;
+            }
+            
+            try {
+                let res;
+                if (editingServiceId) {
+                    res = await fetch(`${API}/master-update-service`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            service_id: editingServiceId,
+                            name: name,
+                            duration_minutes: duration,
+                            price: price,
+                            category: category,
+                            description: description
+                        })
+                    });
+                } else {
+                    res = await fetch(`${API}/master-add-service`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            master_id: currentMaster.id,
+                            name: name,
+                            duration_minutes: duration,
+                            price: price,
+                            category: category,
+                            description: description
+                        })
+                    });
+                }
+                
+                if (res.ok) {
+                    toast(editingServiceId ? '✅ Услуга обновлена!' : '✅ Услуга добавлена!');
+                    closeModal();
+                    loadMasterServices();
+                } else {
+                    toast('❌ Ошибка сохранения', true);
+                }
+            } catch(e) {
+                toast('❌ Ошибка соединения', true);
+            }
+        }
+
+        async function deleteService(serviceId) {
+            if (!confirm('Удалить эту услугу?')) return;
+            try {
+                const res = await fetch(`${API}/master-delete-service/${currentMaster.id}/${serviceId}`, {
+                    method: 'DELETE'
+                });
+                if (res.ok) {
+                    toast('✅ Услуга удалена');
+                    loadMasterServices();
+                } else {
+                    toast('❌ Ошибка удаления', true);
+                }
+            } catch(e) {
+                toast('❌ Ошибка соединения', true);
+            }
+        }
+
+        async function loadWorkingHours() {
+            if (!currentMaster) return;
+            const res = await fetch(`${API}/master-schedule/${currentMaster.id}`);
+            let schedule = await res.json();
+            const days = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
+            const editor = document.getElementById('workingHoursEditor');
+            editor.innerHTML = days.map((day, i) => {
+                const dayNum = i + 1;
+                const s = schedule.find(s => s.day_of_week === dayNum) || { is_working: true, hours: ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00'] };
+                const hours = s.hours || [];
+                return `
+                    <div class="day-schedule" data-day="${dayNum}">
+                        <div class="day-header">
+                            <div class="day-name">${day}</div>
+                            <button class="work-toggle ${s.is_working !== false ? 'working' : 'dayoff'}" onclick="toggleDayWorking(${dayNum})">${s.is_working !== false ? '✅ Рабочий день' : '❌ Выходной'}</button>
+                        </div>
+                        <div id="hours-container-${dayNum}" class="hours-grid" ${s.is_working === false ? 'style="display:none;"' : ''}>
+                            ${allHours.map(hour => `<button type="button" class="hour-slot ${hours.includes(hour) ? 'selected' : ''}" data-hour="${hour}" onclick="toggleHour(${dayNum}, '${hour}')">${hour}</button>`).join('')}
+                        </div>
+                        <div class="hours-select-all" ${s.is_working === false ? 'style="display:none;"' : ''}>
+                            <button class="select-all-btn" onclick="selectAllHours(${dayNum})">✓ Выбрать все</button>
+                            <button class="select-all-btn" onclick="clearAllHours(${dayNum})">✗ Очистить все</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.toggleDayWorking = function(dayNum) {
+            const container = document.getElementById(`hours-container-${dayNum}`);
+            const selectAllDiv = document.querySelector(`.day-schedule[data-day="${dayNum}"] .hours-select-all`);
+            const toggleBtn = document.querySelector(`.day-schedule[data-day="${dayNum}"] .work-toggle`);
+            if (container.style.display === 'none') {
+                container.style.display = 'flex';
+                if (selectAllDiv) selectAllDiv.style.display = 'block';
+                toggleBtn.textContent = '✅ Рабочий день';
+                toggleBtn.className = 'work-toggle working';
+            } else {
+                container.style.display = 'none';
+                if (selectAllDiv) selectAllDiv.style.display = 'none';
+                toggleBtn.textContent = '❌ Выходной';
+                toggleBtn.className = 'work-toggle dayoff';
+            }
+        };
+
+        window.toggleHour = function(dayNum, hour) {
+            const btn = document.querySelector(`.day-schedule[data-day="${dayNum}"] .hour-slot[data-hour="${hour}"]`);
+            btn.classList.toggle('selected');
+        };
+
+        window.selectAllHours = function(dayNum) {
+            const btns = document.querySelectorAll(`.day-schedule[data-day="${dayNum}"] .hour-slot`);
+            btns.forEach(btn => btn.classList.add('selected'));
+        };
+
+        window.clearAllHours = function(dayNum) {
+            const btns = document.querySelectorAll(`.day-schedule[data-day="${dayNum}"] .hour-slot`);
+            btns.forEach(btn => btn.classList.remove('selected'));
+        };
+
+        async function saveWorkingHours() {
+            if (!currentMaster) return;
+            const schedule = [];
+            for (let day = 1; day <= 7; day++) {
+                const container = document.getElementById(`hours-container-${day}`);
+                const isWorking = container && container.style.display !== 'none';
+                const hours = [];
+                if (isWorking) {
+                    const selectedHours = document.querySelectorAll(`.day-schedule[data-day="${day}"] .hour-slot.selected`);
+                    selectedHours.forEach(btn => hours.push(btn.dataset.hour));
+                }
+                schedule.push({ day_of_week: day, is_working: isWorking, hours: hours });
+            }
+            const res = await fetch(`${API}/master-schedule`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ master_id: currentMaster.id, schedule: schedule })
+            });
+            if (res.ok) toast('✅ Расписание сохранено!');
+            else toast('❌ Ошибка сохранения', true);
+        }
+
+        // Модальное окно
+        const modalHtml = `
+            <div class="modal" id="serviceModal">
+                <div class="modal-content">
+                    <div class="modal-header"><h3 id="modalTitle">Добавить услугу</h3><button class="modal-close" onclick="closeModal()">&times;</button></div>
+                    <div class="form-group"><label class="form-label">Название услуги</label><input type="text" id="serviceName" class="form-control" placeholder="Например: Маникюр"></div>
+                    <div class="form-group"><label class="form-label">Длительность (минуты)</label><input type="number" id="serviceDuration" class="form-control" placeholder="60"></div>
+                    <div class="form-group"><label class="form-label">Цена (₽)</label><input type="number" id="servicePrice" class="form-control" placeholder="1500"></div>
+                    <div class="form-group"><label class="form-label">Категория</label><input type="text" id="serviceCategory" class="form-control" placeholder="Ногтевой сервис"></div>
+                    <div class="form-group"><label class="form-label">Описание</label><textarea id="serviceDescription" class="form-control" rows="2" placeholder="Краткое описание услуги"></textarea></div>
+                    <div class="modal-buttons"><button class="btn btn-secondary" onclick="closeModal()">Отмена</button><button class="btn btn-primary" onclick="saveService()">Сохранить</button></div>
+                </div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+    </script>
+        <!-- PWA Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(reg => console.log('Service Worker registered', reg))
+                .catch(err => console.log('Service Worker error', err));
+        }
+        
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            // Показываем кнопку установки
+            const installBtn = document.createElement('div');
+            installBtn.innerHTML = '<button onclick="installApp()" style="position:fixed;bottom:20px;left:20px;background:#6366f1;color:white;border:none;border-radius:50px;padding:12px 20px;z-index:1000;box-shadow:0 4px 12px rgba(0,0,0,0.2);"><i class="fas fa-download"></i> Установить приложение</button>';
+            document.body.appendChild(installBtn);
+            
+            window.installApp = () => {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(choice => {
+                    if (choice.outcome === 'accepted') {
+                        console.log('User accepted install');
+                    }
+                    deferredPrompt = null;
+                    installBtn.remove();
+                });
+            };
+        });
+    </script>
+    <script>
+        // Установка PWA
+        let deferredPrompt;
+        const installContainer = document.getElementById('installContainer');
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installContainer.innerHTML = '<button id="installBtn" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border: none; border-radius: 50px; padding: 14px 24px; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 8px;"><i class="fas fa-download"></i> Установить приложение</button>';
+            
+            document.getElementById('installBtn').addEventListener('click', () => {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(choice => {
+                    if (choice.outcome === 'accepted') {
+                        console.log('Установлено');
+                    }
+                    deferredPrompt = null;
+                    installContainer.innerHTML = '';
+                });
+            });
+        });
+        
+        // Если приложение уже установлено
+        window.addEventListener('appinstalled', () => {
+            installContainer.innerHTML = '<div style="background: #10b981; color: white; border-radius: 50px; padding: 10px 20px; font-size: 14px;">✅ Приложение установлено!</div>';
+            setTimeout(() => installContainer.innerHTML = '', 3000);
+        });
+    </script>
+</body>
+</html>
